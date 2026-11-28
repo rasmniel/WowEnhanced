@@ -24,8 +24,8 @@ end
 --- Output an arbitrary string to the UI error frame.
 ---@param message string The message to output.
 ---@param color table The color of the text. Default: white.
-function Output.UIError(message, color)
-    local c = color or Colors.white
+function Output.Error(message, color)
+    local c = color or Colors.red
     UIErrorsFrame:AddMessage(message, c.r, c.g, c.b)
 end
 
@@ -33,7 +33,8 @@ end
 ---@param message string The message to output.
 ---@param color table The color of the text. Default: raid warning.
 function Output.Raid(message, color)
-    RaidNotice_AddMessage(RaidWarningFrame, message, color or ChatTypeInfo['RAID_WARNING'])
+    color = color or ChatTypeInfo['RAID_WARNING']
+    RaidNotice_AddMessage(RaidWarningFrame, message, color)
 end
 
 --- Output a usage format to help the user with commands.

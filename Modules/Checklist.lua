@@ -96,32 +96,19 @@ function Checklist.CheckPoison(type, target)
     Checklist.CheckItemCount(poison, target)
 end
 
-local durability_slots = {
-    INVSLOT_HEAD,
-    INVSLOT_SHOULDER,
-    INVSLOT_CHEST,
-    INVSLOT_WAIST,
-    INVSLOT_LEGS,
-    INVSLOT_FEET,
-    INVSLOT_WRIST,
-    INVSLOT_HAND,
-    INVSLOT_MAINHAND,
-    INVSLOT_OFFHAND,
-}
-
 --- Output the average amount of durability left on equipped items.
 function Checklist.CheckDurability()
     local durability = 0
     local total = 0
 
-    for _, slot in ipairs(durability_slots) do
+    addon.Items.ForDurabilityEquipment(function(slot)
         local current, maximum = GetInventoryItemDurability(slot)
 
         if current and maximum and maximum > 0 then
             durability = durability + current
             total = total + maximum
         end
-    end
+    end)
 
     if total == 0 or durability == total then
         return

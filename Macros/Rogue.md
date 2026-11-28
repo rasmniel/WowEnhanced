@@ -1,18 +1,4 @@
-# Rogue
-
-## Non-dagget Ambush
-
-Equip a dagger, then Ambush and equip a non-dagger.
-Useful for casting Ambush when not usually carrying a dagger.
-NOTE: Must tap once to equip dagger, then once again to Ambush and equip non-dagger.
-Will re-equip non-dagger, even if not Ambush did not cast.
-```
-#showtooltip Ambush
-/equipslot 16 <Dagger>
-/cast Ambush
-/equipslot 16 <Non-Dagger>
-```
-
+# Rogue Macros
 
 ## Pick Pocket
 
@@ -58,6 +44,7 @@ Will re-equip non-dagger, even if not Ambush did not cast.
 /cast Ambush
 /equipslot 16 <Non-Dagger>
 ```
+
 
 ## Cooldowns
 

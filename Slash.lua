@@ -98,6 +98,10 @@ end)
 
 RegisterSlash('checkpoison', function(args)
     local type, target = unpack(args)
+    if not type then
+        addon.Output.Usage('checkpoison', { poison = 'string' })
+        return
+    end
     if target then
         target = tonumber(target)
     else
@@ -118,4 +122,14 @@ RegisterSlash('startcombat', function(args)
         label = tostring(label)
     end
     addon.Timer.CombatTime(label)
+end)
+
+-- Macro
+
+RegisterSlash('showtooltip', function(args)
+    local spell = args[1]
+    if not spell then
+        return
+    end
+    addon.Macro.ShowTooltipIfUsable(spell)
 end)
