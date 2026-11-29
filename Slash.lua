@@ -114,22 +114,28 @@ RegisterSlash('checkrepair', function()
     addon.Checklist.CheckDurability()
 end)
 
+-- Equipment
+
+RegisterSlash('saveequipset', function(_, arg_string)
+    addon.Equipment.SaveSet(arg_string)
+end)
+
+RegisterSlash('removeequipset', function(_, arg_string)
+    addon.Equipment.RemoveSet(arg_string)
+end)
+
+RegisterSlash('listsets', function()
+    addon.Equipment.ListSets()
+end)
+
 -- Timer
 
-RegisterSlash('startcombat', function(args)
-    local label = args[1]
-    if label then
-        label = tostring(label)
-    end
-    addon.Timer.CombatTime(label)
+RegisterSlash('startcombat', function(_, arg_string)
+    addon.Timer.CombatTime(arg_string)
 end)
 
 -- Macro
 
-RegisterSlash('showtooltip', function(args)
-    local spell = args[1]
-    if not spell then
-        return
-    end
-    addon.Macro.ShowTooltipIfUsable(spell)
+RegisterSlash('showtooltip', function(_, arg_string)
+    addon.Macro.ShowTooltipIfUsable(arg_string)
 end)

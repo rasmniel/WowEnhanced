@@ -25,7 +25,8 @@ local function run_combat_timer(label)
         Stopwatch_Pause()
         running = false
         if label and label ~= '' then
-            addon.Output.Raid('Combat ended after ' .. math.floor(StopwatchTicker.timer) .. 's', ChatTypeInfo['SYSTEM'])
+            local message = string.format('Combat ended after %ss', math.floor(StopwatchTicker.timer))
+            addon.Output.Raid(message, { r = 165, g = 165, b = 165 })
         end
     end)
 end
