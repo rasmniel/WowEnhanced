@@ -4,6 +4,10 @@ local Timer = {}
 
 local running = false
 
+local function output_label(label)
+    addon.Output.Raid(label, addon.Output.Colors.white)
+end
+
 local function run_combat_timer(label)
     if running then
         return
@@ -12,7 +16,7 @@ local function run_combat_timer(label)
 
     -- Show a label if one was provided.
     if label and label ~= '' then
-        addon.Output.Raid('Combat started: ' .. label, ChatTypeInfo['SYSTEM'])
+        output_label('Combat started: ' .. label)
     end
 
     -- Show and start timer.
@@ -26,7 +30,7 @@ local function run_combat_timer(label)
         running = false
         if label and label ~= '' then
             local message = string.format('Combat ended after %ss', math.floor(StopwatchTicker.timer))
-            addon.Output.Raid(message, { r = 165, g = 165, b = 165 })
+            output_label(message)
         end
     end)
 end
