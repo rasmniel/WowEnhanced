@@ -86,7 +86,7 @@ RegisterSlash('checkpot', function(args)
     addon.Checklist.CheckPot(target)
 end)
 
-RegisterSlash('checkpotm', function(args)
+RegisterSlash('checkmanapot', function(args)
     local target = args[1]
     if target then
         target = tonumber(target)
@@ -94,6 +94,16 @@ RegisterSlash('checkpotm', function(args)
         target = 5
     end
     addon.Checklist.CheckPot(target, true)
+end)
+
+RegisterSlash('checkbandage', function(args)
+    local target = args[1]
+    if target then
+        target = tonumber(target)
+    else
+        target = 20
+    end
+    addon.Checklist.CheckPot(target)
 end)
 
 RegisterSlash('checkpoison', function(args)

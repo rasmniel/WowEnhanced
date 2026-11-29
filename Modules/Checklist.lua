@@ -72,6 +72,17 @@ function Checklist.CheckPot(target, mana)
     Checklist.CheckItemCount(potion, target)
 end
 
+--- Output a count status for the bandage of the detected type.
+---@param target number The target bandage count.
+function Checklist.CheckBandage(target)
+    local bandage = find_prefixed_item(
+        'Bandage',
+        { 'Heavy Runecloth', 'Runecloth', 'Heavy Mageweave', 'Mageweave', 'Heavy Silk', 'Silk', 'Heavy Wool', 'Wool', 'Heavy Linen', 'Linen' }
+    )
+
+    Checklist.CheckItemCount(bandage, target)
+end
+
 --- Output a count status for the given rogue poison key of the detected rank.
 ---@param type string The type key of poison to check.
 ---@param target number The target poison count.
