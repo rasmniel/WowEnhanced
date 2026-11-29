@@ -103,7 +103,7 @@ RegisterSlash('checkbandage', function(args)
     else
         target = 20
     end
-    addon.Checklist.CheckPot(target)
+    addon.Checklist.CheckBandage(target)
 end)
 
 RegisterSlash('checkpoison', function(args)
