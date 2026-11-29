@@ -65,10 +65,10 @@ end)
 
 RegisterSlash('check', function(args, arg_string)
     local target = table.remove(args)
-    if not target then
-        return
-    end
     target = tonumber(target)
+    if not target then
+        target = 20
+    end
     local item = arg_string:gsub(' ' .. target, '')
     if not item then
         return
