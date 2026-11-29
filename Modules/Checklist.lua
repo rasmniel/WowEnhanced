@@ -54,12 +54,13 @@ end
 function Checklist.CheckItemCount(item, target)
     local count = get_item_count_by_name(item)
     if count >= target then
-        return nil
+        return false
     end
     local message = string.format('%s: %d / %d', item, count, target)
     local color = get_severity_color(count, target)
 
     addon.Output.Chat(message, color)
+    return true
 end
 
 --- Output a count status for the given potion of the detected size.
@@ -69,7 +70,10 @@ function Checklist.CheckPot(target, mana)
     local type = mana and 'Mana' or 'Healing'
     local potion = find_prefixed_item(type .. ' Potion', { 'Major', 'Superior', 'Greater', '', 'Lesser', 'Minor' })
 
-    Checklist.CheckItemCount(potion, target)
+    local exists = Checklist.CheckItemCount(potion, target)
+    if not exists then
+        addon.Output.Chat('No ' .. type .. ' Potions found!', colors.red)
+    end
 end
 
 --- Output a count status for the bandage of the detected type.
@@ -80,7 +84,10 @@ function Checklist.CheckBandage(target)
         { 'Heavy Runecloth', 'Runecloth', 'Heavy Mageweave', 'Mageweave', 'Heavy Silk', 'Silk', 'Heavy Wool', 'Wool', 'Heavy Linen', 'Linen' }
     )
 
-    Checklist.CheckItemCount(bandage, target)
+    local exists = Checklist.CheckItemCount(bandage, target)
+    if not exists then
+        addon.Output.Chat('No bandages found!', colors.red)
+    end
 end
 
 --- Output a count status for the given rogue poison key of the detected rank.
@@ -88,23 +95,32 @@ end
 ---@param target number The target poison count.
 function Checklist.CheckPoison(type, target)
     local poison = nil
+    local label = nil
     type = string.lower(type)
     if type == 'instant' then
+        label = 'Instant'
         poison = find_suffixed_item('Instant Poison', { 'VI', 'V', 'IV', 'III', 'II', '' })
     elseif type == 'deadly' then
+        label = 'Deadly'
         poison = find_suffixed_item('Deadly Poison', { 'V', 'IV', 'III', 'II', '' })
     elseif type == 'wound' then
+        label = 'Wound'
         poison = find_suffixed_item('Wound Poison', { 'IV', 'III', 'II', '' })
     elseif type == 'mind' then
+        label = 'Mind-numbing'
         poison = find_suffixed_item('Mind-numbing Poison', { 'III', 'II', '' })
     elseif type == 'crippling' then
+        label = 'Crippling'
         poison = find_suffixed_item('Crippling Poison', { 'II', '' })
     else
         addon.Output.Usage('poison', { type = 'Instant|Deadly|Wound|Mind|Crippling' })
         return
     end
 
-    Checklist.CheckItemCount(poison, target)
+    local exists = Checklist.CheckItemCount(poison, target)
+    if not exists then
+        addon.Output.Chat('No ' .. label .. ' Poison found!', colors.red)
+    end
 end
 
 --- Output the average amount of durability left on equipped items.
