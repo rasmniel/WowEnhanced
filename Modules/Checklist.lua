@@ -51,12 +51,13 @@ end
 --- Output a count status for the given item compared to the target count.
 ---@param item string Name of the item to check.
 ---@param target number The target item count.
-function Checklist.CheckItemCount(item, target)
+function Checklist.CheckItemCount(item, target, not_found_message)
     local count = get_item_count_by_name(item)
-    if count < target then
+    if count <= 0 and not_found_message then
+        addon.Output.Chat(not_found_message, colors.red)
+    elseif count < target then
         local message = string.format('%s: %d / %d', item, count, target)
         local color = get_severity_color(count, target)
-
         addon.Output.Chat(message, color)
     end
     return count
@@ -69,10 +70,8 @@ function Checklist.CheckPot(target, mana)
     local type = mana and 'Mana' or 'Healing'
     local potion = find_prefixed_item(type .. ' Potion', { 'Major', 'Superior', 'Greater', '', 'Lesser', 'Minor' })
 
-    local count = Checklist.CheckItemCount(potion, target)
-    if count == 0 then
-        addon.Output.Chat('No ' .. type .. ' Potions found!', colors.red)
-    end
+    local not_found = 'No ' .. type .. ' Potions found!'
+    Checklist.CheckItemCount(potion, target, not_found)
 end
 
 --- Output a count status for the bandage of the detected type.
@@ -83,10 +82,7 @@ function Checklist.CheckBandage(target)
         { 'Heavy Runecloth', 'Runecloth', 'Heavy Mageweave', 'Mageweave', 'Heavy Silk', 'Silk', 'Heavy Wool', 'Wool', 'Heavy Linen', 'Linen' }
     )
 
-    local count = Checklist.CheckItemCount(bandage, target)
-    if count == 0 then
-        addon.Output.Chat('No bandages found!', colors.red)
-    end
+    Checklist.CheckItemCount(bandage, target, 'No bandages found!')
 end
 
 --- Output a count status for the given rogue poison key of the detected rank.
@@ -116,10 +112,8 @@ function Checklist.CheckPoison(type, target)
         return
     end
 
-    local count = Checklist.CheckItemCount(poison, target)
-    if count == 0 then
-        addon.Output.Chat('No ' .. label .. ' Poison found!', colors.red)
-    end
+    local not_found = 'No ' .. label .. ' Poison found!'
+    Checklist.CheckItemCount(poison, target, not_found)
 end
 
 --- Output the average amount of durability left on equipped items.
