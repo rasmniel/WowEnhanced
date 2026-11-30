@@ -9,6 +9,7 @@ function RegisterSlash(name, handler)
         for arg in string.gmatch(arg_string, '%S+') do
             table.insert(arg_table, arg)
         end
+        -- TODO  Swap table and string argument order
         handler(arg_table, arg_string)
     end, name, name)
 end
@@ -120,6 +121,7 @@ RegisterSlash('checkpoison', function(args)
     addon.Checklist.CheckPoison(type, target)
 end)
 
+-- TODO Consider if we can save some boilerplate by removing the wrapping function.
 RegisterSlash('checkrepair', function()
     addon.Checklist.CheckDurability()
 end)
@@ -136,6 +138,12 @@ end)
 
 RegisterSlash('listsets', function()
     addon.Equipment.ListSets()
+end)
+
+-- Mount
+
+RegisterSlash('mountrandom', function()
+    addon.Mount.RandomFavorite()
 end)
 
 -- Timer

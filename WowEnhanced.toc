@@ -11,6 +11,7 @@ Modules/Checklist.lua
 Modules/CVar.lua
 Modules/Equipment.lua
 Modules/Macro.lua
+Modules/Mount.lua
 Modules/Timer.lua
 
 Slash.lua
