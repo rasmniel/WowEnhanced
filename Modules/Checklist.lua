@@ -7,7 +7,7 @@ local colors = addon.Output.Colors
 local function get_item_count_by_name(name)
     local id = C_Item.GetItemInfoInstant(name)
     if not id then
-        return 0
+        return -1
     end
     return C_Item.GetItemCount(id, false, false, false)
 end
@@ -53,14 +53,13 @@ end
 ---@param target number The target item count.
 function Checklist.CheckItemCount(item, target)
     local count = get_item_count_by_name(item)
-    if count >= target then
-        return false
-    end
-    local message = string.format('%s: %d / %d', item, count, target)
-    local color = get_severity_color(count, target)
+    if count < target then
+        local message = string.format('%s: %d / %d', item, count, target)
+        local color = get_severity_color(count, target)
 
-    addon.Output.Chat(message, color)
-    return true
+        addon.Output.Chat(message, color)
+    end
+    return count
 end
 
 --- Output a count status for the given potion of the detected size.
@@ -70,8 +69,8 @@ function Checklist.CheckPot(target, mana)
     local type = mana and 'Mana' or 'Healing'
     local potion = find_prefixed_item(type .. ' Potion', { 'Major', 'Superior', 'Greater', '', 'Lesser', 'Minor' })
 
-    local exists = Checklist.CheckItemCount(potion, target)
-    if not exists then
+    local count = Checklist.CheckItemCount(potion, target)
+    if count == 0 then
         addon.Output.Chat('No ' .. type .. ' Potions found!', colors.red)
     end
 end
@@ -84,8 +83,8 @@ function Checklist.CheckBandage(target)
         { 'Heavy Runecloth', 'Runecloth', 'Heavy Mageweave', 'Mageweave', 'Heavy Silk', 'Silk', 'Heavy Wool', 'Wool', 'Heavy Linen', 'Linen' }
     )
 
-    local exists = Checklist.CheckItemCount(bandage, target)
-    if not exists then
+    local count = Checklist.CheckItemCount(bandage, target)
+    if count == 0 then
         addon.Output.Chat('No bandages found!', colors.red)
     end
 end
@@ -117,8 +116,8 @@ function Checklist.CheckPoison(type, target)
         return
     end
 
-    local exists = Checklist.CheckItemCount(poison, target)
-    if not exists then
+    local count = Checklist.CheckItemCount(poison, target)
+    if count == 0 then
         addon.Output.Chat('No ' .. label .. ' Poison found!', colors.red)
     end
 end
