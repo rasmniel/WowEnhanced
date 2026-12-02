@@ -128,12 +128,29 @@ end)
 
 -- Equipment
 
-RegisterSlash('saveequipset', function(_, arg_string)
+RegisterSlash('saveset', function(_, arg_string)
     addon.Equipment.SaveSet(arg_string)
 end)
 
-RegisterSlash('removeequipset', function(_, arg_string)
+RegisterSlash('removeset', function(_, arg_string)
     addon.Equipment.RemoveSet(arg_string)
+end)
+
+RegisterSlash('selectslots', function(args)
+    local slots = unpack(args)
+    addon.Equipment.SelectsSlots(slots)
+end)
+
+RegisterSlash('selectweapons', function()
+    addon.Equipment.SelectWeaponSlots()
+end)
+
+RegisterSlash('selectarmor', function()
+    addon.Equipment.SelectArmorSlos()
+end)
+
+RegisterSlash('resetslots', function()
+    addon.Equipment.ResetSlots()
 end)
 
 RegisterSlash('listsets', function()

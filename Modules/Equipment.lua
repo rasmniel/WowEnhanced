@@ -43,11 +43,42 @@ function Equipment.RemoveSet(name)
     addon.Output.Chat('Deleted equipment set: ' .. name)
 end
 
-function Equipment.SelectWeapons()
-    select_slots_for_save({ INVSLOT_MAINHAND, INVSLOT_OFFHAND })
+function Equipment.SelectSlots(slots)
+    for _, slot in ipairs(slots) do
+        if not tonumber(slot) then
+            return
+        end
+    end
+    select_slots_for_save(slots)
 end
 
-function Equipment.ResetSelection()
+function Equipment.SelectWeaponSlots()
+    select_slots_for_save({
+        INVSLOT_MAINHAND,
+        INVSLOT_OFFHAND,
+        INVSLOT_RANGED,
+        INVSLOT_AMMO,
+    })
+end
+
+function Equipment.SelectArmorSlots()
+    select_slots_for_save({
+        INVSLOT_HEAD,
+        INVSLOT_NECK,
+        INVSLOT_SHOULDER,
+        INVSLOT_CHEST,
+        INVSLOT_WAIST,
+        INVSLOT_LEGS,
+        INVSLOT_FEET,
+        INVSLOT_WRIST,
+        INVSLOT_HAND,
+        INVSLOT_FINGER1,
+        INVSLOT_FINGER2,
+        INVSLOT_BACK,
+    })
+end
+
+function Equipment.ResetSlots()
     select_slots_for_save({})
 end
 
