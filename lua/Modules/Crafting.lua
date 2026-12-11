@@ -7,7 +7,7 @@ local Crafting = {}
 
 --- Craft the specified poison.
 ---@param poison string Name of the poison to craft
-function Checklist.CraftPoison(poison)
+function Crafting.CraftPoison(poison)
     if not C_TradeSkillUI.IsTradeSkillReady() then
         C_TradeSkillUI.OpenTradeSkill(40)
     end
