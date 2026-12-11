@@ -149,7 +149,6 @@ function Checklist.CraftPoison(poison)
     if not C_TradeSkillUI.IsTradeSkillReady() then
         C_TradeSkillUI.OpenTradeSkill(40)
     end
-    local id = C_Item.GetItemInfoInstant(name)
     for _, id in ipairs(C_TradeSkillUI.GetAllRecipeIDs()) do
         local name = C_TradeSkillUI.GetRecipeInfo(id)
         if name == poison then
