@@ -16,6 +16,7 @@ function Crafting.CraftPoison(poison)
         if info then
             if info.name == poison then
                 C_TradeSkillUI.CraftRecipe(id, 1)
+                C_TradeSkillUI.CloseTradeSkill()
                 return
             end
         end
