@@ -100,6 +100,10 @@ end)
 -- Checklist
 -- =========
 
+register_slash('craftpoison', function(arg)
+    addon.Checklist.CraftPoison(arg)
+end)
+
 --- Check and output the state of an item from the inventory.
 --- This function is the baseline for all other check functions.
 ---@function check
