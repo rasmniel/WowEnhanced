@@ -1,0 +1,6 @@
+title = 'WoW Enhanced'
+project = 'WoW Enhanced'
+description = 'Documentation of the WoW Enhanced addon capabilities.'
+file = 'lua/'
+dir = 'doc/'
+style = '!fixed'

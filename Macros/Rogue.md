@@ -2,16 +2,17 @@
 
 ## Pick Pocket
 
-Easy and convenient Pick Pocket.
-Automatically picks the nearest target to avoid mistargeted saps.
+Easy and convenient Pick Pocket with targeting.
+Automatically picks the next target, similar to using `tab` replacing the need for manual targeting.
+Useful when pick pocketing many mobs back-to-back.
 ```
 #showtooltip
-/targetnearest
+/targetenemy
 /cast Pick Pocket
 ```
 
-Sap and Pick Pocket at the same time.
-Also target nearest target, avoiding the necessity for tabbing between targets.
+Sap and Pick Pocket at the same time. Never sap a target without emptying their pockets.
+Automatically picks the nearest target to avoid untargeted or mistargeted saps.
 NOTE: Pick Pocket requires standing still and has only 5 yards range vs Sap with 10 yards.
 ```
 #showtooltip
@@ -32,11 +33,11 @@ Apply poison to main-hand weapon (16) or off-hand weapon (17)
 ```
 
 
-## Non-dagger Ambush
+## Bootleg Ambush
 
 Equip a dagger, then Ambush and equip a non-dagger.
 Useful for casting Ambush when not usually carrying a dagger.
-NOTE: Must tap once to equip dagger, then once again to Ambush and equip non-dagger.
+Tap once to equip dagger. Tap again to perform the bootleg Ambush and re-equip the non-dagger.
 Will re-equip non-dagger, even if not Ambush did not cast.
 ```
 #showtooltip Ambush

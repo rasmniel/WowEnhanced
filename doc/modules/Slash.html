@@ -1,0 +1,532 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<head>
+    <title>WoW Enhanced</title>
+    <link rel="stylesheet" href="../ldoc_fixed.css" type="text/css" />
+</head>
+<body>
+
+<div id="container">
+
+<div id="product">
+	<div id="product_logo"></div>
+	<div id="product_name"><big><b></b></big></div>
+	<div id="product_description"></div>
+</div> <!-- id="product" -->
+
+
+<div id="main">
+
+
+<!-- Menu -->
+
+<div id="navigation">
+<br/>
+<h1>WoW Enhanced</h1>
+
+
+<ul>
+  <li><a href="../index.html">Index</a></li>
+</ul>
+
+<h2>Contents</h2>
+<ul>
+<li><a href="#Functions">Functions</a></li>
+</ul>
+
+
+<h2>Modules</h2>
+<ul class="nowrap">
+  <li><a href="../modules/CVar.html">CVar</a></li>
+  <li><a href="../modules/Camera.html">Camera</a></li>
+  <li><a href="../modules/Checklist.html">Checklist</a></li>
+  <li><a href="../modules/Equipment.html">Equipment</a></li>
+  <li><a href="../modules/Macro.html">Macro</a></li>
+  <li><a href="../modules/Mount.html">Mount</a></li>
+  <li><a href="../modules/Timer.html">Timer</a></li>
+  <li><strong>Slash</strong></li>
+</ul>
+
+</div>
+
+<div id="content">
+
+<h1>Module <code>Slash</code></h1>
+<p>Slash commands exposed by the addon.</p>
+<p></p>
+
+
+<h2><a href="#Functions">Functions</a></h2>
+<table class="function_list">
+	<tr>
+	<td class="name" nowrap><a href="#setzoom">setzoom (args)</a></td>
+	<td class="summary">Set the zoom of the camera absolutely.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#togglevar">togglevar (args)</a></td>
+	<td class="summary">Toggle a console variable between two values.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#togglemusic">togglemusic (args)</a></td>
+	<td class="summary">Toggle the music slider.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#toggleamb">toggleamb (args)</a></td>
+	<td class="summary">Toggle the ambience slider.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#togglesfx">togglesfx (args)</a></td>
+	<td class="summary">Toggle the sound effects slider.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#togglemute">togglemute ()</a></td>
+	<td class="summary">Toggle mute of all sounds.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#check">check (arg, args)</a></td>
+	<td class="summary">Check and output the state of an item from the inventory.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#checkpot">checkpot (args)</a></td>
+	<td class="summary">Check the existence of a healing potion in the inventory.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#checkmanapot">checkmanapot (args)</a></td>
+	<td class="summary">Check the existence of a mana potion in the inventory.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#checkbandage">checkbandage (args)</a></td>
+	<td class="summary">Check the existence of a bandages in the inventory.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#checkpoison">checkpoison (args)</a></td>
+	<td class="summary">Check the existence of a rogue poison type in the inventory.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#checkrepair">checkrepair ()</a></td>
+	<td class="summary">Check durability of all equipped items with durability.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#mountrandom">mountrandom ()</a></td>
+	<td class="summary">Mount up on a random favorited mount or dismount if already mounted.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#startcombat">startcombat (arg)</a></td>
+	<td class="summary">Start a combat timer using the built-in stopwatch.</td>
+	</tr>
+</table>
+
+<br/>
+<br/>
+
+
+    <h2 class="section-header "><a name="Functions"></a>Functions</h2>
+
+    <dl class="function">
+    <dt>
+    <a name = "setzoom"></a>
+    <strong>setzoom (args)</strong>
+    </dt>
+    <dd>
+    Set the zoom of the camera absolutely.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">number</span></span>
+         zoom level
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/setzoom <span class="number">10</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "togglevar"></a>
+    <strong>togglevar (args)</strong>
+    </dt>
+    <dd>
+    Toggle a console variable between two values.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.4">string</a></span>
+         The variable name to toggle.
+        </li>
+        <li><span class="parameter">2</span>
+            <span class="types"><span class="type">number</span></span>
+         The initial value.
+        </li>
+        <li><span class="parameter">3</span>
+            <span class="types"><span class="type">number</span></span>
+         The target value.
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/togglevar Sound_MusicVolume <span class="number">1</span> <span class="number">0</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "togglemusic"></a>
+    <strong>togglemusic (args)</strong>
+    </dt>
+    <dd>
+    Toggle the music slider.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">number</span></span>
+         Optional initial volume level. Defaults to 0
+        </li>
+        <li><span class="parameter">2</span>
+            <span class="types"><span class="type">number</span></span>
+         Optional target volume level. Defaults to 0.3
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/togglemusic <span class="number">0</span> <span class="number">0.3</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "toggleamb"></a>
+    <strong>toggleamb (args)</strong>
+    </dt>
+    <dd>
+    Toggle the ambience slider.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">number</span></span>
+         Optional initial volume level. Defaults to 0
+        </li>
+        <li><span class="parameter">2</span>
+            <span class="types"><span class="type">number</span></span>
+         Optional target volume level. Defaults to 0.3
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/toggleamb <span class="number">0</span> <span class="number">0.3</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "togglesfx"></a>
+    <strong>togglesfx (args)</strong>
+    </dt>
+    <dd>
+    Toggle the sound effects slider.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">number</span></span>
+         Optional initial volume level. Defaults to 0.2
+        </li>
+        <li><span class="parameter">2</span>
+            <span class="types"><span class="type">number</span></span>
+         Optional target volume level. Defaults to 1
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/togglesfx <span class="number">0.2</span> <span class="number">1</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "togglemute"></a>
+    <strong>togglemute ()</strong>
+    </dt>
+    <dd>
+    Toggle mute of all sounds.
+
+
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/togglemute</pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "check"></a>
+    <strong>check (arg, args)</strong>
+    </dt>
+    <dd>
+    Check and output the state of an item from the inventory.
+ This function is the baseline for all other check functions.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">arg</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.4">string</a></span>
+         Name of the item to check
+        </li>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">...</span>
+            <span class="types"><span class="type">number</span></span>
+         The target count if numeric. Defaults to 20
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/check Dense Dynamite <span class="number">20</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "checkpot"></a>
+    <strong>checkpot (args)</strong>
+    </dt>
+    <dd>
+    Check the existence of a healing potion in the inventory.
+ Checks only the largest potion type available.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">number</span></span>
+         The target count if numeric. Defaults to 5
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/checkpot <span class="number">10</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "checkmanapot"></a>
+    <strong>checkmanapot (args)</strong>
+    </dt>
+    <dd>
+    Check the existence of a mana potion in the inventory.
+ Checks only the largest potion type available.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">number</span></span>
+         The target count if numeric. Defaults to 5
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/checkmanapot <span class="number">10</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "checkbandage"></a>
+    <strong>checkbandage (args)</strong>
+    </dt>
+    <dd>
+    Check the existence of a bandages in the inventory.
+ Checks only the largest bandage type available.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">number</span></span>
+         The target count if numeric. Defaults to 20
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/checkbandage <span class="number">40</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "checkpoison"></a>
+    <strong>checkpoison (args)</strong>
+    </dt>
+    <dd>
+    Check the existence of a rogue poison type in the inventory.
+ Checks only the highest rank available of the given type.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">args</span>
+        <ul>
+        <li><span class="parameter">1</span>
+            <span class="types"><span class="type">Instant</span>, <span class="type">Deadly</span>, <span class="type">Crippling</span>, <span class="type">Mind</span> or <span class="type">Wound</span></span>
+         The exact poison type to check.
+        </li>
+        <li><span class="parameter">2</span>
+            <span class="types"><span class="type">number</span></span>
+         The target count if numeric. Defaults to 20
+        </li>
+        </li></ul>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/checkpoison Instant <span class="number">40</span></pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "checkrepair"></a>
+    <strong>checkrepair ()</strong>
+    </dt>
+    <dd>
+    Check durability of all equipped items with durability.
+
+
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/checkrepair</pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "mountrandom"></a>
+    <strong>mountrandom ()</strong>
+    </dt>
+    <dd>
+    Mount up on a random favorited mount or dismount if already mounted.
+
+
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/mountrandom</pre>
+    </ul>
+
+</dd>
+    <dt>
+    <a name = "startcombat"></a>
+    <strong>startcombat (arg)</strong>
+    </dt>
+    <dd>
+    Start a combat timer using the built-in stopwatch.
+ Include an optional output text when provding a label when combat starts and ends.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">arg</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.4">string</a></span>
+         The label to use when posting the time in the raid warning frame.
+        </li>
+    </ul>
+
+
+
+
+    <h3>Usage:</h3>
+    <ul>
+        <pre class="example">/startcombat Stealth</pre>
+    </ul>
+
+</dd>
+</dl>
+
+
+</div> <!-- id="content" -->
+</div> <!-- id="main" -->
+<div id="about">
+<i>generated by <a href="http://github.com/lunarmodules/LDoc">LDoc 1.5.0</a></i>
+<i style="float:right;">Last updated 2026-12-11 12:14:12 </i>
+</div> <!-- id="about" -->
+</div> <!-- id="container" -->
+</body>
+</html>

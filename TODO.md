@@ -10,10 +10,10 @@ To explore.
 - SendChatMessage(message, "SAY")
 - UIErrorFrame:AddMessage(message)
 - UIErrorFrame:AddMessage("")
-- /castrandom for mounting
+- UIErrorFrame:Clear()
 
 
-## Sound  IDs
+## Sound IDs
 
 `/run PlaySound(id)`
 
@@ -33,7 +33,6 @@ How can we save buttons by layering buttons with a combat modifier for skills th
 
 - Mount in combat?
 - Food in combat?
-- Eviscerate/finisher out of combat? Looking glass?
 
 
 ## Override showtooltip logic
@@ -72,3 +71,4 @@ Macro location:
 ## Frame debugging
 
 `/fstack` or `/framestack`
+

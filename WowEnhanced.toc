@@ -2,16 +2,18 @@
 ## Title: WoW Enhanced
 ## Version: 2
 
-Utils/Output.lua
-Utils/Events.lua
-Utils/Items.lua
+init.lua
 
-Modules/Camera.lua
-Modules/Checklist.lua
-Modules/CVar.lua
-Modules/Equipment.lua
-Modules/Macro.lua
-Modules/Mount.lua
-Modules/Timer.lua
+lua/Utils/Output.lua
+lua/Utils/Events.lua
+lua/Utils/Items.lua
 
-Slash.lua
+lua/Modules/Camera.lua
+lua/Modules/Checklist.lua
+lua/Modules/CVar.lua
+lua/Modules/Equipment.lua
+lua/Modules/Macro.lua
+lua/Modules/Mount.lua
+lua/Modules/Timer.lua
+
+lua/Slash.lua

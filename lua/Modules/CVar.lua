@@ -1,3 +1,6 @@
+--- Console Variables
+---@module CVar
+
 local _, addon = ...
 
 local CVar = {}

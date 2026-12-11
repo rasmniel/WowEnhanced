@@ -1,3 +1,6 @@
+--- Camera manipulation
+---@module Camera
+
 local _, addon = ...
 
 local Camera = {}

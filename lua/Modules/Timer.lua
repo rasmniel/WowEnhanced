@@ -1,3 +1,6 @@
+--- Combat timer
+---@module Timer
+
 local _, addon = ...
 
 local Timer = {}

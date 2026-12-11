@@ -39,6 +39,7 @@ function Events.Unsubscribe(event, handler)
     end
 end
 
+--- Run an event once.
 function Events.Once(event, handler)
     local internal
     internal = function(...)

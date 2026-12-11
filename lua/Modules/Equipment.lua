@@ -1,4 +1,8 @@
+--- Equipment manager replacement.
+---@module Equipment
+
 local _, addon = ...
+
 local C = C_EquipmentSet
 
 local Equipment = {}

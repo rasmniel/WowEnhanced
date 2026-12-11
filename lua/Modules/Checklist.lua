@@ -1,3 +1,6 @@
+--- Checklist output
+---@module Checklist
+
 local _, addon = ...
 
 local Checklist = {}
@@ -51,6 +54,7 @@ end
 --- Output a count status for the given item compared to the target count.
 ---@param item string Name of the item to check.
 ---@param target number The target item count.
+---@param not_found_message string Optional message to display when item was not found.
 function Checklist.CheckItemCount(item, target, not_found_message)
     local count = get_item_count_by_name(item)
     if count <= 0 and not_found_message then
