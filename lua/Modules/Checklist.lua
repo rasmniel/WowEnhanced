@@ -151,6 +151,7 @@ function Checklist.CraftPoison(poison)
     end
     for _, id in ipairs(C_TradeSkillUI.GetAllRecipeIDs()) do
         local name = C_TradeSkillUI.GetRecipeInfo(id)
+        print(id, name)
         if name == poison then
             C_TradeSkillUI.CraftRecipe(id, 1)
             return
