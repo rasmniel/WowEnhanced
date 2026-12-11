@@ -145,18 +145,4 @@ function Checklist.CheckDurability()
     addon.Output.Chat(message, color)
 end
 
-function Checklist.CraftPoison(poison)
-    if not C_TradeSkillUI.IsTradeSkillReady() then
-        C_TradeSkillUI.OpenTradeSkill(40)
-    end
-    for _, id in ipairs(C_TradeSkillUI.GetAllRecipeIDs()) do
-        local name = C_TradeSkillUI.GetRecipeInfo(id)
-        print(id, name)
-        if name == poison then
-            C_TradeSkillUI.CraftRecipe(id, 1)
-            return
-        end
-    end
-end
-
 addon.Checklist = Checklist

@@ -97,17 +97,24 @@ register_slash('togglemute', function()
     addon.CVar.Toggle('Sound_EnableAllSound', 0, 1)
 end)
 
+-- Crafting
+-- ========
+
+-- Craft one instance of the selected poison.
+---@function craftpoison
+---@tparam string arg The exact name of the poison to craft
+---@usage /craftpoison Instant Poison V
+register_slash('craftpoison', function(arg)
+    addon.Crafting.CraftPoison(arg)
+end)
+
 -- Checklist
 -- =========
-
-register_slash('craftpoison', function(arg)
-    addon.Checklist.CraftPoison(arg)
-end)
 
 --- Check and output the state of an item from the inventory.
 --- This function is the baseline for all other check functions.
 ---@function check
----@tparam string arg Name of the item to check
+---@tparam string arg The exact name of the item to check
 ---@tparam table args
 ---@tparam number args.... The target count if numeric. Defaults to 20
 ---@usage /check Dense Dynamite 20

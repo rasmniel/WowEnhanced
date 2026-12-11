@@ -10,6 +10,7 @@ lua/Utils/Items.lua
 
 lua/Modules/Camera.lua
 lua/Modules/Checklist.lua
+lua/Modules/Crafting.lua
 lua/Modules/CVar.lua
 lua/Modules/Equipment.lua
 lua/Modules/Macro.lua
