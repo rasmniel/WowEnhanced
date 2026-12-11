@@ -4,18 +4,17 @@
 local _, addon = ...
 
 -- Register a slash command using an indexed table argument instead of a single string.
-local function register_slash(name, handler)
-    RegisterNewSlashCommand(function(arg)
-        local args = {}
-        for arg in string.gmatch(arg, '%S+') do
-            table.insert(args, arg)
+local function register_slash(name, handler, alias)
+    RegisterNewSlashCommand(function(arg_string)
+        local arg_table = {}
+        for arg in string.gmatch(arg_string, '%S+') do
+            table.insert(arg_table, arg)
         end
-        handler(arg, args)
-    end, name, name)
+        handler(arg_string, arg_table)
+    end, name, alias or name)
 end
 
 -- Camera
----@section Camera Test!
 -- ======
 
 --- Set the zoom of the camera absolutely.
@@ -30,10 +29,6 @@ register_slash('setzoom', function(_, args)
     end
     addon.Camera.SetZoom(target)
 end)
-
-
--- Camera
----@section CVar toggles###
 
 -- CVar toggles
 -- ============
