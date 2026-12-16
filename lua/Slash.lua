@@ -123,7 +123,7 @@ end)
 ---@function check
 ---@tparam string arg The exact name of the item to check
 ---@tparam table args
----@tparam number args.... The target count if numeric. Defaults to 20
+---@tparam number args.end The target count if numeric. Defaults to 20
 ---@usage /check Dense Dynamite 20
 register_slash('check', function(arg, args)
     local target = table.remove(args)
@@ -258,37 +258,6 @@ end)
 
 register_slash('selectslots', function(_, arg_table)
     local slots = unpack(arg_table)
-    addon.Equipment.SelectsSlots(slots)
-end)
-
-register_slash('selectweapons', function()
-    addon.Equipment.SelectWeaponSlots()
-end)
-
-register_slash('selectarmor', function()
-    addon.Equipment.SelectArmorSlots()
-end)
-
-register_slash('resetslots', function()
-    addon.Equipment.ResetSlots()
-end)
-
-register_slash('listsets', function()
-    addon.Equipment.ListSets()
-end)
--- Equipment
--- =========
-
-register_slash('saveset', function(arg)
-    addon.Equipment.SaveSet(arg)
-end)
-
-register_slash('removeset', function(arg)
-    addon.Equipment.RemoveSet(arg)
-end)
-
-register_slash('selectslots', function(_, args)
-    local slots = unpack(args)
     addon.Equipment.SelectsSlots(slots)
 end)
 
