@@ -228,7 +228,7 @@ end)
 -- =====
 
 --- Start a combat timer using the built-in stopwatch.
---- Include an optional output text when combat starts and ends, if a label is provded.
+--- Optionally output text when combat starts and ends, if a label is provded.
 ---@function startcombat
 ---@tparam string arg The label to use when posting the time in the raid warning frame.
 ---@usage /startcombat Stealth
