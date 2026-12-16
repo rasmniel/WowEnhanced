@@ -13,6 +13,7 @@ lua/Modules/Checklist.lua
 lua/Modules/Crafting.lua
 lua/Modules/CVar.lua
 lua/Modules/Equipment.lua
+lua/Modules/Gamepad.lua
 lua/Modules/Macro.lua
 lua/Modules/Mount.lua
 lua/Modules/Timer.lua

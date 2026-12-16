@@ -97,6 +97,13 @@ register_slash('togglemute', function()
     addon.CVar.Toggle('Sound_EnableAllSound', 0, 1)
 end)
 
+--- Toggle gamepad UI.
+---@function togglegamepad
+---@usage /togglegamepad
+register_slash('togglegamepad', function()
+    addon.Gamepad.ToggleUI()
+end)
+
 -- Crafting
 -- ========
 
@@ -221,7 +228,7 @@ end)
 -- =====
 
 --- Start a combat timer using the built-in stopwatch.
---- Include an optional output text when provding a label when combat starts and ends.
+--- Include an optional output text when combat starts and ends, if a label is provded.
 ---@function startcombat
 ---@tparam string arg The label to use when posting the time in the raid warning frame.
 ---@usage /startcombat Stealth
@@ -232,7 +239,7 @@ end)
 -- Macro
 -- =====
 
--- TODO Test
+-- TODO: Test
 register_slash('showtooltipifusable', function(arg)
     addon.Macro.ShowTooltipIfUsable(arg)
 end)

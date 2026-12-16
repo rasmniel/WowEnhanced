@@ -38,3 +38,18 @@ Wow does not support this feature natively.
 ```
 /setzoom 10
 ```
+
+
+## Poisons
+
+Craft and apply poison with a single button.
+This requires either having the materials in the inventory or the having the "Reagent Economy" legacy talent.
+```
+#showtooltip
+/use Instant Poison V
+/use <16/17>
+/craftpoison Instant Poison V
+```
+The intended approach is using a macro for each poison for each weapon.
+E.g. off-hand instant, main hand instant, off-hand crippling, main hand cripping, etc.
+
