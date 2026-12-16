@@ -2,12 +2,12 @@
 
 Enhancements and additions to the existing WoW Forever macro ecosystem.
 
-[Find the enhanced macro API documentation here](./doc/index.html)
+For the enhanced macros and how to use them, check the [enhanced /slash command docs](https://rasmniel.github.io/WowEnhanced/modules/Slash.html)
 
 
 ## Macros
 
-Useful and must-have macros.
+Useful macros.
 
 - [General](./Macros/General.md)
 - [Enhanced](./Macros/Enhanced.md)
@@ -20,7 +20,7 @@ Useful and must-have macros.
 
 ## Documentation
 
-External WoW documentation.
+External WoW and addon-related documentation.
 
 - [WoWLua](https://wowlua.dev/api)
 - [WoW addon API](https://warcraft.wiki.gg/wiki/World_of_Warcraft_API)
