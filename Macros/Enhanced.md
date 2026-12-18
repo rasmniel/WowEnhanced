@@ -1,5 +1,13 @@
 # Enhanced Macros
 
+## Camera
+
+Set camera zoom outright.
+Wow does not support this feature natively.
+```
+/setzoom 10
+```
+
 
 ## Toggle
 
@@ -13,9 +21,9 @@ The numeric arguments are optional. The default range is 0 to 0.3.
 
 Toggle sound effects between two values.
 Useful for controlling the sound of the fishing bobber when fishing.
-The numeric arguments are optional. The default range is 0.3 to 1.
+The numeric arguments are optional. The default range is 0.2 to 1.
 ```
-/togglesfx 0.3 1
+/togglesfx 0.2 1
 ```
 
 
@@ -31,19 +39,11 @@ The command takes a label argument, which will show a raid warning and elapsed t
 ```
 
 
-## Camera
-
-Set camera zoom outright.
-Wow does not support this feature natively.
-```
-/setzoom 10
-```
-
-
 ## Poisons
 
 Craft and apply poison with a single button.
 This requires either having the materials in the inventory or the having the "Reagent Economy" legacy talent.
+The approach is an extension of the [default poison application approach](./Rogue.md#Poison).
 ```
 #showtooltip
 /use Instant Poison V
@@ -51,5 +51,5 @@ This requires either having the materials in the inventory or the having the "Re
 /craftpoison Instant Poison V
 ```
 The intended approach is using a macro for each poison for each weapon.
-E.g. off-hand instant, main hand instant, off-hand crippling, main hand cripping, etc.
+E.g. off-hand instant, main hand instant, off-hand crippling, main hand crippling, etc.
 

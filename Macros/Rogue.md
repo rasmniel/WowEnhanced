@@ -25,11 +25,22 @@ NOTE: Pick Pocket requires standing still and has only 5 yards range vs Sap with
 ## Poison
 
 Apply poison to main-hand weapon (16) or off-hand weapon (17)
-
 ```
 #showtooltip
-/use <Poison>
+/use Instant Poison V
 /use <16/17>
+```
+
+
+## Riposte
+
+Riposte can be combined with Sinister Strike to always cast when possible.
+There are really no cases in which to prefer Sinister Strike over Riposte when available.
+This macro enforces that preference absolutely, disabling Sinister Strike when Riposte is available.
+```
+#showtooltip
+/cast Riposte
+/cast Sinister Strike
 ```
 
 
@@ -38,7 +49,7 @@ Apply poison to main-hand weapon (16) or off-hand weapon (17)
 Equip a dagger, then Ambush and equip a non-dagger.
 Useful for casting Ambush when not usually carrying a dagger.
 Tap once to equip dagger. Tap again to perform the bootleg Ambush and re-equip the non-dagger.
-Will re-equip non-dagger, even if not Ambush did not cast.
+NOTE: This macro will always re-equip non-dagger, even if not Ambush did not cast for whatever reason.
 ```
 #showtooltip Ambush
 /equipslot 16 <Dagger>
@@ -55,6 +66,7 @@ Can be mixed with cooldowns without GCD such as Blood Fury.
 NOTE: Prefer to order CDs from lowest to highest cooldown.
 Upon reset, earlier CDs in the sequence will block later, unused CDs.
 ```
+#showtooltip
 /castsequence reset=2 Blade Flurry, Adrenaline Rush
 /cast Blood Fury
 ```
